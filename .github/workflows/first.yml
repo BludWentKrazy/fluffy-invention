@@ -1,0 +1,41 @@
+name: Welcome with Reactions
+
+on:
+  issues:
+    types: [opened, closed]
+  pull_request_target:
+    types: [opened, closed]
+
+permissions: {}
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: plbstl/first-contribution@35abdca54f08c90066030e164ecce54b38f9df8f
+        with:
+          issue-labels: welcome, first-issue
+          pr-labels: welcome, first-pr
+
+          # Reuse message text by referencing the input parameter name.
+          pr-opened-msg: issue-opened-msg
+          pr-merged-msg: issue-completed-msg
+
+          # Messages
+          issue-opened-msg: |
+            ### Hey @{fc-author}!
+
+            Looks like it's your first time interacting with First Contribution here on GitHub.
+            Welcome and thank you for taking the time to report an issue :heart:.
+
+            Please check out our [code of conduct](https://github.com/user/repo/blob/main/CODE_OF_CONDUCT.md) and [contribution guide](https://github.com/user/repo/blob/main/CONTRIBUTING.md) to learn how to interact with and contribute to the community.
+
+            Don't forget to star :star: the repo.
+          issue-completed-msg: >
+            Thank you for your contribution @{fc-author}. We appreciate it and hope to see you again!
+          pr-closed-msg: >
+            Thank you for taking the time to contribute @{fc-author}. While this wasn't merged, we value your effort and encourage you to contribute again in the future.
+          reactions: heart, rocket
